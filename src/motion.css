@@ -1,0 +1,5 @@
+@supports(animation-timeline:scroll()){
+ #shop .card,.bar,footer>*{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+ #shop .card:nth-child(even){animation-range:entry 3% entry 45%}
+ @keyframes arrive{from{opacity:0;translate:0 18px}}
+}

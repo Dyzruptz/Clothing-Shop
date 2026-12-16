@@ -1,0 +1,123 @@
+*{box-sizing:border-box}
+/* Keep the storefront width fixed when a dialog locks page scrolling. */
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body,button,input{font:500 16px "DM Sans Variable",sans-serif}
+body{color:#111}
+main{--accent:#c3ff38;--pad:5vw;--height:clamp(545px,49vw,84svh)}
+button,a{color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
+button,footer a,footer div,.tools,nav,header,.arrows,.bar,.panelTop,.row{display:flex;align-items:center}
+button{justify-content:center;transition:.25s}
+h1,h2,p{margin:0}
+img{display:block;width:100%;object-fit:cover}
+header,.bar,.panelTop,footer{justify-content:space-between}
+header{background:#101010;color:white;padding:0 var(--pad);height:82px;position:relative;z-index:4}
+.logo{width:117px}
+nav{gap:2.3vw}
+nav button,nav a,.cta,.solid,small,.arrows span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+nav :is(button,a):hover,.tools button:hover{opacity:.65}
+.tools{gap:24px}
+.tools svg{stroke-width:1.7}
+.tools span{margin-left:7px;border-radius:50%;background:var(--accent);color:#111;font-size:12px;font-weight:800;width:21px;line-height:21px}
+.mobile{display:none}
+.campaign{height:var(--height);position:relative;overflow:hidden;display:flex;align-items:center}
+.campaign{background:#152534;color:white;padding:0 7vw}
+
+
+.campaign:after{position:absolute;inset:0;pointer-events:none;content:"";background:linear-gradient(90deg,#030e1e82,transparent 65%),linear-gradient(0deg,#0005,transparent 24%)}
+
+
+
+.copy,.arrows{position:relative;z-index:1}
+small{display:flex;align-items:center;gap:12px;letter-spacing:.15em}
+small i{background:var(--accent);height:10px;width:10px;border-radius:50%;box-shadow:0 0 0 4px #c3ff3826}
+h1,h2,.tape{font:400 8vw/1 "Anton",sans-serif;text-transform:uppercase;letter-spacing:-.025em}
+.copy h1{margin:2vw 0 2.6vw;font-size:min(9vw,15svh)}
+.copy span{display:block;overflow:hidden;padding:.09em .05em;margin:-.09em -.05em}
+.copy b{display:block;font-weight:400;animation:rise .73s cubic-bezier(.2,.8,.2,1) both}
+.copy span+span b{animation-delay:.1s}
+.cta,.solid{background:var(--accent);color:#101010;padding:0 25px;min-height:56px;gap:30px;border-radius:3px}
+.cta svg,.solid svg{transition:.3s}
+.cta:hover svg,.solid:hover svg{transform:translate(3px,-3px)}
+.cta:hover{background:white;color:black;transform:translateY(-3px)}
+.arrows{gap:10px;color:white}
+.campaign .arrows{position:absolute;right:5vw;bottom:32px}
+.arrows span{margin-right:10px;text-shadow:0 1px 4px #0008}
+.arrows button{height:46px;width:46px;border-radius:50%;border:1px solid #fffc;background:#0003;backdrop-filter:blur(8px)}
+.arrows button:hover{color:black;background:white}
+.tape{display:flex;overflow:hidden;background:var(--accent);font-size:19px;letter-spacing:.025em}
+.tape div,.tape span{display:flex;align-items:center;white-space:nowrap}
+.tape div{animation:marquee 32s linear infinite}
+.tape b{margin:0 3vw;line-height:52px;font-size:26px}
+.tape:hover div{animation-play-state:paused}
+#shop{padding:70px var(--pad) 90px;min-height:60vh}
+h2{font-size:clamp(36px,4vw,72px)}
+.bar{margin-bottom:36px}
+.bar>div,.sizes{display:flex;gap:8px}
+.bar>div{flex-wrap:wrap}
+.bar button,.sizes button{padding:10px 18px;border:1px solid #bbb;border-radius:50px;font-size:14px}
+button[aria-pressed=true],.bar button:hover,.sizes button:hover{color:white;background:#101010;border-color:#101010}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 1.5vw}
+.card{display:block;text-align:left;font-size:14px}
+.card strong{display:block;font-size:17px;margin:14px 0 5px}
+.card div{position:relative;overflow:hidden;background:#f1f1f1}
+.card img,.detail{aspect-ratio:1;filter:brightness(1.17);transition:.6s}
+.card:hover img{transform:scale(1.07)}
+.card span{position:absolute;bottom:12px;right:12px;padding:8px;display:flex;background:white;border-radius:50%}
+footer{background:#101010;color:white;padding:56px var(--pad);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+footer div,footer a{gap:8px}
+dialog{border:0;width:min(465px,100%);padding:0;max-width:none;max-height:none;height:100dvh;margin:0 0 0 auto;animation:drawer .3s}
+dialog::backdrop{background:#0008}
+article{padding:26px;min-height:100%}
+.panelTop{font-size:22px;font-weight:800;margin-bottom:24px}
+.panelTop button,.row button{padding:6px}
+article input{padding:14px;width:100%;margin-bottom:20px}
+article h2{font:800 26px "DM Sans Variable";text-transform:none;margin:16px 0 8px}
+article p{margin:16px 0}
+article .grid{grid-template-columns:1fr 1fr;gap:20px}
+.solid{width:100%;margin-top:24px;background:#111;color:white}
+.solid:disabled{opacity:.45;cursor:default}
+.row{gap:16px;padding:15px 0;border-bottom:1px solid #ddd}
+.row img{width:30%}
+.row button{display:inline-flex;vertical-align:middle}
+
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+@keyframes marquee{to{transform:translateX(-100%)}}
+@keyframes drawer{from{transform:translateX(100%)}}
+@media(max-width:900px){
+ main{--height:clamp(530px,74svh,730px)}
+ header{height:68px}
+ .logo{width:97px}
+ .mobile{display:flex}
+ header>.mobile+a{position:absolute;left:50%;transform:translateX(-50%)}
+ .tools{gap:12px}
+ .tools svg{width:20px}
+ .tools span{margin-left:3px;width:17px;line-height:17px}
+ nav{display:none;position:absolute;top:100%;left:0;background:inherit;width:100%;padding:26px;gap:24px}
+ nav.show{display:flex;flex-direction:column}
+ .campaign{padding:0 6vw 78px}
+
+
+ .campaign:after{background:linear-gradient(0deg,#050813b8,transparent 87%)}
+ .copy{align-self:flex-end}
+ .copy h1{font-size:min(13.5vw,82px);margin:18px 0 25px}
+ small{font-size:11px}
+ .cta{min-height:49px;font-size:12px;gap:20px;padding:0 18px}
+ .campaign .arrows{bottom:21px}
+ .arrows button{width:40px;height:40px}
+ .tape{font-size:16px}
+ .tape b{margin:0 24px;line-height:44px}
+ #shop{padding-top:40px}
+ .bar{align-items:flex-start;flex-direction:column;gap:22px;margin-bottom:22px}
+ .bar button{padding:8px 14px}
+ .grid{grid-template-columns:1fr 1fr;column-gap:12px}
+ .card strong{font-size:15px}
+ .card span{padding:5px;bottom:6px;right:6px}
+ .card svg{width:18px;height:18px}
+ footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(min-width:901px){
+ .copy h1{font-size:min(9vw,max(80px,15svh))}
+}

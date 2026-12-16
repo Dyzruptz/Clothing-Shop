@@ -1,0 +1,64 @@
+.campaign{touch-action:pan-y pinch-zoom;isolation:isolate}
+.lookPhotos,.campaignFrame,.window,.markers{position:absolute;inset:0}
+.lookPhotos{isolation:isolate}
+.campaignFrame[aria-hidden=true]{visibility:hidden}
+.campaignFrame[aria-hidden=false]{z-index:1}
+.campaignFrame.photo1{background:#641d16}
+.campaignFrame.photo2{background:#193d77}
+.window{container-type:size}
+.photo1 .window,.photo2 .window{left:39%}
+.campaignFrame:not(.photo0) .window{mask-image:linear-gradient(90deg,transparent,black 28%)}
+.lookCanvas{
+  position:absolute;--ratio:calc(875 / 887);--x:50%;--y:21%;
+  width:max(100cqw,100cqh * var(--ratio));height:max(100cqh,100cqw / var(--ratio));
+  left:var(--x);top:var(--y);translate:calc(-1 * var(--x)) calc(-1 * var(--y))
+}
+.photo0 .lookCanvas{--ratio:calc(1860 / 846);--x:73%;--y:0%}
+.lookCanvas img{height:100%}
+.markers{z-index:4;pointer-events:none}
+.pin{
+  position:absolute;translate:-50% -50%;pointer-events:auto;
+  width:46px;height:46px;background:white;color:#090909;border-radius:50%;
+  box-shadow:0 2px 14px #0006,0 0 0 1px #0003;transition:background .18s
+}
+.pin:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid white;animation:pulse 2.8s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{scale:1;opacity:.9}60%,100%{scale:1.45;opacity:0}}
+.pin span{
+  position:absolute;top:calc(100% + 12px);display:flex;gap:12px;align-items:center;
+  white-space:nowrap;padding:11px 14px;background:#111;color:white;border-radius:4px;
+  font-size:14px;font-weight:700;visibility:hidden;pointer-events:none
+}
+.pin span b{color:var(--accent)}
+.pin:focus-visible,.pin:active{background:var(--accent);outline:2px solid #111}
+.pin:focus-visible span{visibility:visible}
+@media(hover:hover){
+ .pin:hover{background:var(--accent)}
+ .pin:hover span{visibility:visible}
+}
+dialog.preview{margin:auto;width:min(376px,92vw);height:fit-content;max-height:92dvh;animation:pop .2s ease-out;border-radius:8px}
+@keyframes pop{from{opacity:0;translate:0 10px}}
+.preview article{padding:22px}
+.preview .panelTop{margin-bottom:14px;font-size:16px}
+.summary{display:flex;gap:18px;align-items:center}
+.summary img{width:32%}
+.summary h2{font-size:21px;line-height:1.1;margin:0 0 8px}
+.preview .sizes button{flex:1;padding:12px 4px}
+.preview .solid{min-height:50px;margin-top:18px}
+
+@media(max-width:900px){
+ .photo1 .window,.photo2 .window{left:0}
+ .campaignFrame:not(.photo0) .window{mask-image:none}
+ .photo0 .lookCanvas{--x:74%}
+ .pin span{font-size:12px}
+ .photo0 .pin span{translate:-24% 0}
+ .bar>div{gap:6px}
+ .bar button{padding:8px 12px}
+}
+@media(max-width:500px){
+ .campaign .copy{pointer-events:none}
+ .campaign .cta{pointer-events:auto}
+ .campaign .copy h1{font-size:13vw;margin:12px 0 18px}
+ .campaign .copy small{font-size:10px}
+ .campaign .arrows{right:6vw}
+ .bar button{font-size:13px;padding:8px 10px}
+}

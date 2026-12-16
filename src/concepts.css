@@ -1,0 +1,82 @@
+.v2{--accent:#f04a32;background:#f7f4ec}
+.v2 header,.v3 header{background:transparent;color:#151515;border-bottom:1px solid #1113}
+.editorial{padding:4vw;gap:2.5vw}
+.editorial>div{flex:1}
+.editorial h1{font:400 8.45vw/.88 Georgia;letter-spacing:-.09em;text-transform:none;margin:3vw 0;animation:appear .8s}
+.editorial em{color:#cf3926}
+.editorial .cta,.styling .cta{background:#131313;color:white;border-radius:50px}
+.print{width:28%;flex-direction:column;height:94%;overflow:hidden;animation:unfold .9s both}
+.print:last-child{width:22%;height:72%;animation-delay:.2s}
+.print img{height:calc(100% - 40px);transition:object-position .6s}
+.print:hover img{object-position:70% center}
+.print span{display:flex;align-items:center;justify-content:space-between;font-size:14px;width:100%;height:40px}
+.v3{--accent:#95bbff}
+.spot{width:58%;height:100%;position:relative;overflow:hidden;background:#223347}
+.spot img{object-position:72% center}
+.styling{width:42%;text-align:center}
+.styling small,.styling .cta{margin:auto;justify-content:center}
+.styling h1{font-size:4.6vw;margin:16px 0}
+.styling p{margin:16px 0;font-weight:bold}
+.piece{margin:auto;width:min(24vw,38svh);animation:appear .6s}
+.piece img{filter:brightness(1.25)}
+.pin{position:absolute;left:68%;top:55%;background:white!important;color:#111;animation:pulse 2s infinite}
+.pin.cap{top:7%;left:64%}
+.pin.p1,.pin.p2{left:44%;top:40%}
+.pin.p2{top:47%}
+.v4{--accent:#ffb15c}
+.gallery{background:#161616;color:white;flex-direction:column;justify-content:center;gap:2vw}
+.gallery h1{font-size:7.6vw;animation:appear .5s}
+.rail{display:flex;align-items:center;gap:4vw}
+.rail .tile{width:min(24vw,40svh);transition:.6s cubic-bezier(.2,.7,.1,1);overflow:hidden;border-radius:8px;flex-shrink:0}
+.tile img{transition:.5s}
+.tile0{animation:lift .54s cubic-bezier(.16,.8,.25,1)}
+@keyframes lift{from{transform:perspective(800px) rotateY(-22deg) scale(.82);opacity:.4}}
+.tile:hover img{transform:scale(1.06)}
+.rail .tile-1,.rail .tile1{opacity:.55;transform:perspective(800px) rotateY(28deg) scale(.8)}
+.rail .tile1{transform:perspective(800px) rotateY(-28deg) scale(.8)}
+.gallery>div:last-child{display:flex;align-items:center;gap:5vw}
+.v5{--accent:#ffcf26}
+.drop{background:#e33321;color:#fff3d8;justify-content:center;isolation:isolate}
+.drop h1{font-size:23vw;position:absolute;top:3%;white-space:nowrap;animation:appear .6s}
+.posters{display:flex;justify-content:center;position:absolute;top:29%;height:53%}
+.posters button{width:23vw;transform:rotate(-10deg);animation:fan .9s both}
+.posters button+button{transform:translateY(-5%);z-index:1}
+.posters button:last-child{transform:rotate(10deg);z-index:0}
+.posters button:hover{z-index:2;scale:1.06}
+.posters img{height:100%;object-position:72% center;border:7px solid #fff3d8}
+.drop .cta{position:absolute;bottom:7%;z-index:3;border-radius:50px}
+.stamp{position:absolute;right:12%;top:45%;background:#ffcf26;color:#111;font:italic 5vw/.85 Anton;text-align:center;padding:1.5vw;border-radius:50%;width:11.5vw;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #ffffff55}}
+@keyframes unfold{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@keyframes appear{from{opacity:0;translate:0 24px}}
+@keyframes fan{from{transform:rotate(0);opacity:0;translate:0 50%}}
+@media(max-width:760px){
+ .editorial{flex-wrap:wrap;justify-content:space-between;align-content:center;padding:5vw;gap:5vw}
+ .editorial>div{flex:none;width:100%}
+ .editorial h1{font-size:15vw;margin:16px 0}
+ .editorial h1 br{display:none}
+ .editorial h1{letter-spacing:-.06em}
+ .editorial em{margin-left:.16em}
+ .print,.print:last-child{width:47%;height:52%}
+ .print:last-child{height:44%}
+ .print span{font-size:11px}
+ .print span svg{width:15px}
+ .outfit{flex-direction:column}
+ .spot{width:100%;flex:1}
+ .styling{width:100%;padding:20px;display:grid;grid-template-columns:32% auto;gap:8px 12px;text-align:left}
+ .styling small{display:none}
+ .styling h1{font-size:7vw;margin:0}
+ .styling p,.styling .cta{margin:0}
+ .styling .cta{font-size:11px;padding:0 8px;gap:6px}
+ .styling .piece{width:100%;max-width:140px;grid-area:1/1/4/2}
+ .gallery{gap:7vw}
+ .gallery h1{font-size:11vw}
+ .rail .tile{width:min(62vw,34svh)}
+ .gallery>div:last-child{flex-direction:column}
+ .drop h1{top:11%;font-size:24vw}
+ .posters{top:31%;height:45%}
+ .posters button{width:41vw}
+ .posters button+button{width:55vw}
+ .stamp{width:22vw;right:5%;top:61%;z-index:2;font-size:10vw;padding:2.5vw}
+}
