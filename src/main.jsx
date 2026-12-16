@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useRef} from "react"
+import React,{useState,useEffect,useLayoutEffect,useRef} from "react"
 import {createRoot} from "react-dom/client"
 import {ArrowUpRight, Search, ShoppingBag, Menu, X, MapPin, Heart, Check} from "lucide-react"
 import "@fontsource/anton/latin-400.css"
@@ -9,7 +9,9 @@ import "./entrance.css"
 import "./store.css"
 import Hero from "./Hero"
 import {Grid,Panel} from "./Shop"
-import {products,categories} from "./catalog"
+import {products,categories,remaining} from "./catalog"
+import ProductPage from "./ProductPage"
+import "./product.css"
 
 function Logo(){
   return <svg className="logo" viewBox="0 0 155 70" aria-label="Graphic Tees" role="img">
@@ -18,7 +20,13 @@ function Logo(){
     {[ [27,57],[125,12] ].map(([x,y])=><path key={x} transform={`translate(${x} ${y})`} fill="currentColor" d="M0-12 Q1-1 12 0 Q1 1 0 12 Q-1 1-12 0 Q-1-1 0-12"/>)}
   </svg>
 }
+function readRoute(){
+  const params=new URLSearchParams(location.search)
+  const p=products.find(item=>item.slug===params.get("product"))
+  return {p,color:p?.alt && params.get("color")==="1"?1:0,size:params.get("size")||""}
+}
 function App(){
+  const [route,setRoute]=useState(readRoute)
   const [bag,setBag]=useState([])
   const [panel,open]=useState(null)
   const [filter,filterBy]=useState("All")
@@ -32,6 +40,34 @@ function App(){
   const [added,notify]=useState(null)
   const header=useRef()
   const count=bag.reduce((n,r)=>n+r.qty,0)
+  function addItem(p,color,size){
+    if(!size||remaining(bag,p,color,size)<=0)return
+    const row=bag.find(r=>r.p===p && r.size===size && r.color===color)
+    setBag(row?bag.map(r=>r===row?{...r,qty:r.qty+1}:r):[...bag,{p,size,color,qty:1}])
+    open(null)
+    notify(p.name)
+  }
+  function navigate(url){
+    open(null)
+    toggle(false)
+    notify(null)
+    history.pushState({}, "",url)
+    setRoute(readRoute())
+  }
+  function view(p,color=0,size=""){
+    navigate("?product="+p.slug+"&color="+color+(size?"&size="+encodeURIComponent(size):""))
+  }
+  useEffect(()=>{
+    function sync(){open(null);toggle(false);setRoute(readRoute())}
+    window.addEventListener("popstate",sync)
+    return ()=>window.removeEventListener("popstate",sync)
+  },[])
+  useLayoutEffect(()=>{
+    document.title=(route.p?route.p.name+" | ":"")+"Graphic Tees — Cebu, PH"
+    if(location.hash==="#shop"||location.hash==="#stores")document.querySelector(location.hash)?.scrollIntoView({behavior:"instant"})
+    else window.scrollTo({top:0,behavior:"instant"})
+    header.current.classList.remove("away")
+  },[route])
   function save(name){
     const next=saved.includes(name)?saved.filter(n=>n!==name):[...saved,name]
     setSaved(next)
@@ -56,12 +92,14 @@ function App(){
   function shop(category="All"){
     filterBy(category)
     toggle(false)
+    if(route.p)return navigate(location.pathname+"#shop")
     document.getElementById("shop").scrollIntoView()
   }
+  function home(e){e.preventDefault();navigate(location.pathname)}
   return <main id="home">
     <header ref={header} onKeyDown={e=>{if(e.key==="Escape")toggle(false)}}>
       <button className="mobile" aria-label="Menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button>
-      <a href="#home" onClick={()=>toggle(false)}><Logo/></a>
+      <a href="/" onClick={home}><Logo/></a>
       <nav className={menu?"show":""}>
         <button onClick={()=>shop()}>New arrivals</button>
         {categories.map(c=><button key={c} onClick={()=>shop(c)}>{c}</button>)}
@@ -73,11 +111,12 @@ function App(){
         <button aria-label="Bag" onClick={()=>open("Bag")}><ShoppingBag/><span key={count}>{count}</span></button>
       </div>
     </header>
+    {route.p?<ProductPage key={route.p.slug} {...{route,bag,open,view,saved,save,addItem,shop}}/>:<>
     <Hero open={open} shop={shop} />
     <div className="tape" aria-hidden="true">{[0,1].map(i=><div key={i}>{Array(3).fill(["Graphic Tees","Cebu, PH","Est. 2023"]).flat().map((s,j)=><span key={j}>{s} <b>✦</b></span>)}</div>)}</div>
     <section id="shop">
       <div className="bar"><h2>New arrivals</h2><div>{["All",...categories].map(s=><button key={s} aria-pressed={s===filter} onClick={()=>filterBy(s)}>{s}</button>)}</div></div>
-      <Grid items={products.filter(p=>filter==="All"||filter===p.category)} {...{open,saved,save}}/>
+      <Grid items={products.filter(p=>filter==="All"||filter===p.category)} {...{open,saved,save,view}}/>
     </section>
     <section className="categories">
       <h2>Shop by category</h2>
@@ -86,8 +125,9 @@ function App(){
         <strong>{c}<ArrowUpRight/></strong>
       </button>)}</div>
     </section>
+    </>}
     <footer id="stores">
-      <a href="#home" aria-label="Back to top"><Logo/></a>
+      <a href="/" onClick={home} aria-label="Back to home"><Logo/></a>
       <div><small>Visit us in Cebu</small><span><MapPin/> Consolacion</span><span><MapPin/> Opon Merkado, Lapu-Lapu</span></div>
       <div><small>Follow Graphic Tees</small>
         <a href="https://web.facebook.com/profile.php?id=61557916839854">Facebook <ArrowUpRight/></a>
@@ -97,7 +137,7 @@ function App(){
     </footer>
     {added && !panel && <div className="toast" role="status" key={count}><Check/> {added} added
       <button onClick={()=>{notify(null);open("Bag")}}>View bag</button></div>}
-    {panel && <Panel key={panel.p?.name||panel} {...{panel,open,bag,setBag,saved,save,shop,notify}}/>}
+    {panel && <Panel key={panel.p?.name||panel} {...{panel,open,bag,setBag,saved,save,shop,view,addItem}}/>}
   </main>
 }
 document.title="Graphic Tees — Cebu, PH"

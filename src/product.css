@@ -1,0 +1,72 @@
+.product{container-type:inline-size}
+.quick{position:absolute;top:calc(100cqw - 50px);right:10px;width:40px;height:40px;border-radius:50%;background:white}
+.quick:hover{background:var(--accent)}
+.more{font-size:14px;gap:6px;margin:15px auto 0;text-decoration:underline;text-underline-offset:4px}
+.sizes button:disabled,.sold{text-decoration:line-through;color:#888}
+button:disabled{cursor:not-allowed}
+.productPage{padding:0 var(--pad) 88px}
+.crumbs,.crumbs button,.thumbs,.sizeLine,.sizeLine button,.buy,.fitTop,.ticks,.diagram,.fitTop button{display:flex;align-items:center}
+.crumbs{gap:12px;color:#777;font-size:13px;margin:30px 0;flex-wrap:wrap}
+.crumbs button{font-size:13px;gap:7px;color:#111}
+.crumbs button:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:start;max-width:1480px;margin:auto}
+.galleryView{position:sticky;top:100px}
+.feature,.thumbs button{position:relative;overflow:hidden;background:#ddd;aspect-ratio:1}
+.feature img,.thumbs img{height:100%;object-position:72% center;animation:show .35s ease}
+.feature button{position:absolute;top:50%;translate:0 -50%;background:white;width:44px;height:44px;border-radius:50%;left:16px}
+.feature button:last-child{left:auto;right:16px}
+.feature button:hover{background:var(--accent)}
+.zoomed{transform:scale(1.85)}
+.thumbs{margin-top:14px;gap:12px}
+.thumbs button{width:17%;max-width:88px}
+.thumbs button[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
+.info{max-width:580px;padding-top:14px}
+.info small{color:#595959;letter-spacing:.1em}
+.info h1{font-size:clamp(44px,5.2vw,84px);margin:17px 0}
+.price{font-size:25px}
+.info>p{line-height:1.55;color:#505050;margin:18px 0 22px;padding-bottom:22px;border-bottom:1px solid #ddd}
+.info .colors,.sizeLine{font-size:16px;font-weight:750}
+.sizeLine{justify-content:space-between;margin:22px 0 14px}
+.sizeSelection{scroll-margin-top:92px}
+.sizeLine button{font-size:14px;gap:6px;text-decoration:underline;text-underline-offset:4px}
+.sizeLine [aria-expanded=true] svg:last-child{rotate:180deg}
+.info .sizes button{flex:1;border-radius:4px;padding:14px 4px;font-weight:700}
+.stock{margin:18px 0;font-size:14px;color:#555}
+.buy{gap:10px}
+.buy .solid{margin:0;justify-content:space-between}
+.buy .solid:hover:enabled{background:var(--accent);color:#111}
+.buy button:last-child{width:56px;flex-shrink:0;height:56px;border:1px solid #aaa;border-radius:3px}
+.fit{background:#151515;border-radius:8px;color:white;padding:20px;margin-top:16px;animation:pop .23s}
+.fitTop,.ticks{justify-content:space-between}
+.fitTop button{font-size:12px;border-radius:20px;background:#333;padding:3px}
+.fitTop b{padding:4px 10px}
+.chosen{background:white;color:#111;border-radius:18px}
+.diagram{gap:5%;padding-top:8px}
+.diagram svg{width:53%;height:158px;background:radial-gradient(#ffffff24 1px,transparent 1px) center / 14px 14px}
+.diagram path{transition:transform .34s cubic-bezier(.2,.8,.25,1)}
+.diagram>div{font-size:13px;color:#ddd}
+.diagram strong{display:block;font-size:clamp(19px,2vw,26px);color:var(--accent);margin-bottom:8px;animation:pop .2s}
+.legend{font-size:12px;color:#ccc}
+.fit input{display:block;width:100%;margin:14px 0 0;padding:0;accent-color:var(--accent);cursor:pointer;height:30px}
+.ticks button{color:#ddd;font-size:14px;font-weight:800;height:32px;min-width:22px}
+.ticks button[aria-pressed=true]{color:var(--accent);background:none}
+.fit p{font-size:13px;margin-top:10px;line-height:1.45;color:#ccc}
+.fit p:last-child{color:#aaa;margin-top:4px}
+.related{padding-top:64px;margin-top:72px;border-top:1px solid #ddd}
+.related h2{margin-bottom:30px}
+@media(max-width:900px){
+ .quick{top:calc(100cqw - 40px);right:6px;width:34px;height:34px}
+ .quick svg{width:18px}
+ .layout{gap:4vw}
+}
+@media(max-width:760px){
+ .layout{display:block}
+ .galleryView{position:relative;top:0}
+ .crumbs{margin:20px 0;gap:7px}
+ .info{max-width:none;margin-top:10px}
+ .info h1{margin:12px 0}
+ .feature button{height:36px;width:36px}
+ .feature button svg{width:18px}
+ .fit{padding:16px}
+ .related{padding-top:38px;margin-top:40px}
+}
