@@ -82,15 +82,48 @@ footer p{width:100%;padding-top:20px;border-top:1px solid #ffffff30;font-size:13
  @keyframes sheet{from{transform:translateY(32px);opacity:.4}}
 }
 @media(max-width:420px){
- .tools{gap:8px}
- .tools svg{width:18px}
- header .logo{width:82px}
- header.compact .logo{width:70px}
+ .tools{gap:7px}
+ .tools svg{width:17px}
+ header .logo{width:78px}
+ header.compact .logo{width:68px}
  .categories strong svg{display:none}
  .categories>div{gap:8px}
  article{padding:16px}
 }
 @media(max-width:355px){
- header>.mobile+a{left:42%}
+ header>.mobile+a{left:40%}
 }
 @media(prefers-reduced-motion:reduce){*::before{animation:none!important}}
+
+/* Account & Auth drawer */
+.accountBtn{position:relative}
+.accountBtn.signed::after{content:"";position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--accent);border:1.5px solid #101010}
+.bagHint{font-size:13px;color:#555;line-height:1.45}
+.gateBanner{display:flex;align-items:flex-start;gap:12px;background:#101010;color:white;padding:14px 16px;border-radius:8px;margin-bottom:20px;font-size:13px;line-height:1.4}
+.gateBanner svg{color:var(--accent);flex-shrink:0;margin-top:2px}
+.gateBanner strong{display:block;font-size:14px;margin-bottom:2px}
+.gateBanner span{color:#ccc}
+.authTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f1f1;padding:4px;border-radius:8px;margin-bottom:20px}
+.authTabs button{padding:10px;border-radius:6px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.authTabs button[aria-selected=true]{background:#101010;color:white}
+.authForm{display:flex;flex-direction:column;gap:14px}
+.passWrap{position:relative;display:flex;align-items:center}
+.passWrap input{padding-right:44px}
+.passToggle{position:absolute;right:8px;padding:6px;color:#555}
+.passToggle:hover{color:#101010}
+.authNote{font-size:12px;color:#666;text-align:center;margin:4px 0 0}
+
+.accountView{display:flex;flex-direction:column;gap:18px}
+.accountCard{background:#f5f5f5;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.accountCard strong{font-size:17px}
+.accountCard span{color:#555}
+.accountSubhead{margin:6px 0 0;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.accountEmpty{text-align:center;padding:24px 12px;color:#555;display:flex;flex-direction:column;align-items:center;gap:8px}
+.orderList{display:flex;flex-direction:column;gap:12px}
+.orderCard{border:1px solid #e2e2e2;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.orderHead{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.orderMeta{margin:0;color:#555}
+.orderShip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.orderShip code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:12px}
+.orderShip a{display:inline-flex;align-items:center;gap:4px;font-weight:700;text-decoration:underline;color:#101010}
+.orderStatus{display:inline-block;align-self:flex-start;background:#f3fbd6;color:#1b3a00;font-size:11px;font-weight:800;padding:3px 9px;border-radius:50px;text-transform:uppercase;letter-spacing:.04em}
