@@ -66,7 +66,7 @@ function App(){
     document.title=(route.p?route.p.name+" | ":"")+"Graphic Tees — Cebu, PH"
     if(location.hash==="#shop"||location.hash==="#stores")document.querySelector(location.hash)?.scrollIntoView({behavior:"instant"})
     else window.scrollTo({top:0,behavior:"instant"})
-    header.current.classList.remove("away")
+    header.current.classList.toggle("compact",window.scrollY>60)
   },[route])
   function save(name){
     const next=saved.includes(name)?saved.filter(n=>n!==name):[...saved,name]
@@ -79,16 +79,16 @@ function App(){
     return ()=>clearTimeout(timer)
   },[added,count])
   useEffect(()=>{
-    let last=window.scrollY
     function scroll(){
       const y=Math.max(0,window.scrollY)
-      if(Math.abs(y-last)<10 && y>90)return
-      header.current.classList.toggle("away",y>90 && y>last && !menu)
-      last=y
+      const isCompact=header.current.classList.contains("compact")
+      if(!isCompact && y>60)header.current.classList.add("compact")
+      else if(isCompact && y<24)header.current.classList.remove("compact")
     }
+    scroll()
     window.addEventListener("scroll",scroll,{passive:true})
     return ()=>window.removeEventListener("scroll",scroll)
-  },[menu])
+  },[])
   function shop(category="All"){
     filterBy(category)
     toggle(false)

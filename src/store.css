@@ -1,5 +1,13 @@
-header{position:sticky;top:0;z-index:10;transition:transform .22s ease}
-header.away:not(:has(:focus-visible)){transform:translateY(-100%)}
+header{position:sticky;top:0;z-index:10;transition:height .22s ease,background-color .22s ease,box-shadow .22s ease}
+header .logo{transition:width .22s ease}
+header .tools{transition:gap .22s ease}
+header .tools svg{transition:width .22s ease,height .22s ease}
+header.compact{height:54px;background:rgba(16,16,16,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px #0004}
+header.compact .logo{width:84px}
+header.compact nav button,header.compact nav a{font-size:12px}
+header.compact .tools{gap:18px}
+header.compact .tools svg{width:20px;height:20px}
+header.compact .tools span{width:18px;line-height:18px;font-size:11px;margin-left:5px}
 #shop{scroll-margin-top:64px}
 .tools span{animation:bump .34s ease-out}
 @keyframes bump{50%{transform:scale(1.25)}}
@@ -48,6 +56,11 @@ footer p{width:100%;padding-top:20px;border-top:1px solid #ffffff30;font-size:13
  .bar{flex-wrap:wrap;gap:20px}
 }
 @media(max-width:900px){
+ header.compact{height:50px}
+ header.compact .logo{width:76px}
+ header.compact nav{max-height:calc(100dvh - 50px)}
+ header.compact .tools{gap:10px}
+ header.compact .tools svg{width:18px;height:18px}
  nav{gap:24px;max-height:calc(100dvh - 68px);overflow:auto}
  .tools{gap:10px}
  .categories>div{grid-template-columns:repeat(6,1fr);gap:12px}
@@ -72,6 +85,7 @@ footer p{width:100%;padding-top:20px;border-top:1px solid #ffffff30;font-size:13
  .tools{gap:8px}
  .tools svg{width:18px}
  header .logo{width:82px}
+ header.compact .logo{width:70px}
  .categories strong svg{display:none}
  .categories>div{gap:8px}
  article{padding:16px}
