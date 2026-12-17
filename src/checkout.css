@@ -1,0 +1,124 @@
+/* Checkout page & auth/account styles */
+.checkoutPage{padding:28px var(--pad) 92px;max-width:1360px;margin:auto}
+.checkoutTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.backLink{gap:7px;font-size:14px;font-weight:700;color:#444}
+.backLink:hover{color:#101010;text-decoration:underline}
+.signedPill{display:inline-flex;align-items:center;gap:7px;font-size:13px;background:#f4f4f4;padding:8px 14px;border-radius:50px;color:#333}
+.checkoutTitle{font-size:clamp(38px,4.5vw,66px);margin-bottom:28px}
+
+.checkoutLayout{display:grid;grid-template-columns:1.35fr .85fr;gap:40px;align-items:start}
+.checkoutMain{display:flex;flex-direction:column;gap:28px}
+.chkSection{border:1px solid #e2e2e2;border-radius:10px;padding:24px;margin:0;background:white}
+.chkSection legend{font-size:17px;font-weight:800;padding:0 8px;margin-left:-8px}
+.fieldGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chkSection label,.authForm label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#333}
+.chkSection input,.chkSection select,.authForm input{
+  width:100%;padding:12px 14px;border:1px solid #ccc;border-radius:6px;font:500 15px "DM Sans Variable",sans-serif;background:white;color:#111;margin:0
+}
+.chkSection input:focus,.chkSection select:focus,.authForm input:focus{outline:2px solid #101010;outline-offset:1px;border-color:#101010}
+.fullField{margin-top:14px}
+
+.optionGrid{display:grid;gap:12px;margin-bottom:18px}
+.optionGrid.two{grid-template-columns:1fr 1fr}
+.choiceCard{
+  justify-content:flex-start;text-align:left;gap:14px;padding:16px;border:1.5px solid #d6d6d6;border-radius:8px;background:white;color:#111
+}
+.choiceCard div{display:flex;flex-direction:column;gap:2px}
+.choiceCard strong{font-size:15px}
+.choiceCard span{font-size:13px;color:#555}
+.choiceCard[aria-pressed=true]{border-color:#101010;background:#101010;color:white}
+.choiceCard[aria-pressed=true] span{color:#ccc}
+
+.subBlock{margin-top:22px;padding-top:18px;border-top:1px solid #ececec}
+.subBlock h3{margin:0 0 12px;font-size:15px;font-weight:800}
+.courierList,.branchList{display:flex;flex-direction:column;gap:10px}
+.courierCard{
+  width:100%;justify-content:space-between;text-align:left;gap:16px;padding:14px 16px;border:1.5px solid #d6d6d6;border-radius:8px;background:white;color:#111
+}
+.courierCard>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.courierCard span{font-size:13px;color:#555}
+.courierCard[aria-pressed=true]{border-color:#101010;background:#f7fae9;color:#111}
+.courierTitle{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.pill{font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#101010;color:var(--accent);padding:2px 8px;border-radius:50px}
+.pill.subtle{background:#eaeaea;color:#333}
+.etaTag{font-size:12px;font-weight:700;color:#222;letter-spacing:.02em;text-transform:none}
+.feeTag{font-size:15px;font-weight:800;white-space:nowrap}
+
+.payList{display:flex;flex-direction:column;gap:10px}
+.payOption{border:1.5px solid #d6d6d6;border-radius:8px;overflow:hidden;background:white;transition:.2s}
+.payOption.active{border-color:#101010}
+.payOption.disabled{opacity:.55;background:#fafafa}
+.payHeader{
+  width:100%;justify-content:flex-start;text-align:left;gap:14px;padding:15px 16px;color:#111;background:none
+}
+.payHeader[aria-pressed=true]{background:none;color:#111}
+.payHeader>div{display:flex;flex-direction:column;gap:2px;flex:1}
+.payHeader strong{font-size:15px}
+.payHeader span{font-size:13px;color:#555}
+.radioDot{width:18px;height:18px;border-radius:50%;border:2px solid #999;flex-shrink:0;position:relative}
+.payOption.active .radioDot{border-color:#101010}
+.payOption.active .radioDot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#101010}
+.payBody{padding:0 16px 16px;border-top:1px solid #eee;padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.payHint{margin:0;font-size:13px;color:#444;line-height:1.45}
+
+.checkoutSummary{position:sticky;top:76px;border:1px solid #e2e2e2;border-radius:10px;padding:24px;background:#fafafa}
+.checkoutSummary h2{font:800 22px "DM Sans Variable",sans-serif;text-transform:none;margin-bottom:18px}
+.summaryItems{display:flex;flex-direction:column;gap:14px;max-height:320px;overflow:auto;padding-right:4px}
+.summaryRow{display:flex;align-items:center;gap:12px;font-size:14px}
+.summaryRow img{width:56px;height:56px;border-radius:6px;background:#eee;flex-shrink:0}
+.summaryRow>div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.summaryRow span{font-size:12px;color:#555}
+.summaryTotals{border-top:1px solid #ddd;margin-top:18px;padding-top:16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.summaryTotals>div{display:flex;justify-content:space-between;align-items:center}
+.grandTotal{border-top:1px solid #ddd;padding-top:12px;margin-top:4px;font-size:18px}
+.paySubmit{margin-top:18px}
+.secureNote{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:#666;text-align:center}
+
+.formError{background:#fff0f0;color:#a61b1b;border:1px solid #f5c2c2;padding:12px 14px;border-radius:6px;font-size:14px;font-weight:600;margin:0}
+
+/* QR Ph / GCash Verification Modal */
+dialog.payModal{width:min(420px,92vw);height:auto;margin:auto;border-radius:14px;animation:pop .22s ease-out;box-shadow:0 18px 60px #0004}
+.payModalBox{padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.payModalBox h2{font:800 24px "DM Sans Variable",sans-serif;text-transform:none}
+.payModalBox p{font-size:14px;color:#444;line-height:1.45}
+.payModalBox .solid{margin-top:8px}
+.qrBadge{background:#101010;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:50px}
+.gcashBadge{background:#007dfe;color:white;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:50px}
+.qrSvg{width:210px;height:210px;border:1px solid #ddd;border-radius:10px;padding:10px;background:white}
+.qrTimer{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#444}
+
+/* Confirmation */
+.confirmBox{max-width:740px;margin:16px auto 0;border:1px solid #e2e2e2;border-radius:12px;padding:34px;background:white}
+.confirmIcon{width:60px;height:60px;border-radius:50%;background:var(--accent);color:#101010;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.confirmBox h1{font-size:clamp(34px,4.5vw,56px);margin:8px 0 12px}
+.confirmLead{font-size:15px;color:#444;line-height:1.5;margin-bottom:24px}
+.confirmGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:24px}
+.confirmCard{border:1px solid #e5e5e5;border-radius:8px;padding:16px;background:#fafafa;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.confirmCard h3{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555}
+.trackRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.trackRow code{background:#101010;color:var(--accent);padding:2px 8px;border-radius:4px;font-size:13px}
+.trackRow a{display:inline-flex;align-items:center;gap:4px;font-weight:700;text-decoration:underline;color:#101010}
+.addrMuted{color:#555;font-size:13px;line-height:1.4}
+.confirmTotal{margin-top:6px;font-size:16px}
+.confirmItems{border-top:1px solid #e5e5e5;padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.confirmItems h3{margin:0;font-size:15px}
+.confirmActions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.confirmActions .solid{margin-top:0;flex:1;min-width:200px}
+
+.outlineBtn{
+  width:100%;min-height:48px;border:1.5px solid #101010;border-radius:4px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;gap:8px;padding:0 18px;color:#101010;background:white
+}
+.outlineBtn:hover{background:#101010;color:white}
+.confirmActions .outlineBtn{width:auto}
+
+@media(max-width:960px){
+  .checkoutLayout{grid-template-columns:1fr;gap:24px}
+  .checkoutSummary{position:static}
+}
+@media(max-width:640px){
+  .checkoutPage{padding:20px var(--pad) 72px}
+  .chkSection{padding:18px}
+  .fieldGrid,.optionGrid.two,.confirmGrid{grid-template-columns:1fr}
+  .confirmBox{padding:22px}
+  .confirmActions .outlineBtn{width:100%}
+}

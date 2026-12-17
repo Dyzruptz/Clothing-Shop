@@ -1,6 +1,6 @@
 import React,{useState,useEffect,useLayoutEffect,useRef} from "react"
 import {createRoot} from "react-dom/client"
-import {ArrowUpRight, Search, ShoppingBag, Menu, X, MapPin, Heart, Check} from "lucide-react"
+import {ArrowUpRight, Search, ShoppingBag, Menu, X, MapPin, Heart, Check, User} from "lucide-react"
 import "@fontsource/anton/latin-400.css"
 import "@fontsource-variable/dm-sans"
 import "./motion.css"
@@ -12,6 +12,11 @@ import {Grid,Panel} from "./Shop"
 import {products,categories,remaining} from "./catalog"
 import ProductPage from "./ProductPage"
 import "./product.css"
+import {loadBag,saveBag} from "./storage"
+import {getSession,logout as clearSession} from "./auth"
+import AuthPanel from "./AuthPanel"
+import CheckoutPage from "./CheckoutPage"
+import "./checkout.css"
 
 function Logo(){
   return <svg className="logo" viewBox="0 0 155 70" aria-label="Graphic Tees" role="img">
@@ -22,13 +27,17 @@ function Logo(){
 }
 function readRoute(){
   const params=new URLSearchParams(location.search)
-  const p=products.find(item=>item.slug===params.get("product"))
-  return {p,color:p?.alt && params.get("color")==="1"?1:0,size:params.get("size")||""}
+  const checkout=params.get("checkout")==="1"
+  const p=checkout?null:products.find(item=>item.slug===params.get("product"))
+  return {p,checkout,color:p?.alt && params.get("color")==="1"?1:0,size:params.get("size")||""}
 }
 function App(){
   const [route,setRoute]=useState(readRoute)
-  const [bag,setBag]=useState([])
+  const [bag,setBag]=useState(loadBag)
+  const [user,setUser]=useState(getSession)
   const [panel,open]=useState(null)
+  const [pendingCheckout,setPendingCheckout]=useState(false)
+  const [justOrdered,setJustOrdered]=useState(false)
   const [filter,filterBy]=useState("All")
   const [menu,toggle]=useState(false)
   const [saved,setSaved]=useState(()=>{
@@ -51,22 +60,55 @@ function App(){
     open(null)
     toggle(false)
     notify(null)
+    setJustOrdered(false)
     history.pushState({}, "",url)
     setRoute(readRoute())
   }
   function view(p,color=0,size=""){
     navigate("?product="+p.slug+"&color="+color+(size?"&size="+encodeURIComponent(size):""))
   }
+  function startCheckout(){
+    if(!bag.length)return
+    if(!user){
+      setPendingCheckout(true)
+      open("Account")
+      return
+    }
+    navigate("?checkout=1")
+  }
+  function handleAuthSuccess(loggedInUser){
+    setUser(loggedInUser)
+    const shouldGoCheckout=pendingCheckout||route.checkout
+    setPendingCheckout(false)
+    open(null)
+    if(shouldGoCheckout && bag.length && !route.checkout){
+      navigate("?checkout=1")
+    }
+  }
+  function handleLogout(){
+    clearSession()
+    setUser(null)
+    setPendingCheckout(false)
+    open(null)
+    if(route.checkout)navigate(location.pathname)
+  }
+  useEffect(()=>{saveBag(bag)},[bag])
   useEffect(()=>{
-    function sync(){open(null);toggle(false);setRoute(readRoute())}
+    if(route.checkout && !user){
+      setPendingCheckout(true)
+      open("Account")
+    }
+  },[route.checkout,user])
+  useEffect(()=>{
+    function sync(){open(null);toggle(false);setJustOrdered(false);setRoute(readRoute())}
     window.addEventListener("popstate",sync)
     return ()=>window.removeEventListener("popstate",sync)
   },[])
   useLayoutEffect(()=>{
-    document.title=(route.p?route.p.name+" | ":"")+"Graphic Tees — Cebu, PH"
+    document.title=(route.checkout?"Checkout | ":route.p?route.p.name+" | ":"")+"Graphic Tees — Cebu, PH"
     if(location.hash==="#shop"||location.hash==="#stores")document.querySelector(location.hash)?.scrollIntoView({behavior:"instant"})
     else window.scrollTo({top:0,behavior:"instant"})
-    header.current.classList.remove("away")
+    header.current.classList.toggle("compact",window.scrollY>60)
   },[route])
   function save(name){
     const next=saved.includes(name)?saved.filter(n=>n!==name):[...saved,name]
@@ -79,20 +121,20 @@ function App(){
     return ()=>clearTimeout(timer)
   },[added,count])
   useEffect(()=>{
-    let last=window.scrollY
     function scroll(){
       const y=Math.max(0,window.scrollY)
-      if(Math.abs(y-last)<10 && y>90)return
-      header.current.classList.toggle("away",y>90 && y>last && !menu)
-      last=y
+      const isCompact=header.current.classList.contains("compact")
+      if(!isCompact && y>60)header.current.classList.add("compact")
+      else if(isCompact && y<24)header.current.classList.remove("compact")
     }
+    scroll()
     window.addEventListener("scroll",scroll,{passive:true})
     return ()=>window.removeEventListener("scroll",scroll)
-  },[menu])
+  },[])
   function shop(category="All"){
     filterBy(category)
     toggle(false)
-    if(route.p)return navigate(location.pathname+"#shop")
+    if(route.p||route.checkout)return navigate(location.pathname+"#shop")
     document.getElementById("shop").scrollIntoView()
   }
   function home(e){e.preventDefault();navigate(location.pathname)}
@@ -108,10 +150,37 @@ function App(){
       <div className="tools" onClick={()=>toggle(false)}>
         <button aria-label="Search" onClick={()=>open("Search")}><Search/></button>
         <button aria-label="Wishlist" onClick={()=>open("Wishlist")}><Heart fill={saved.length?"currentColor":"none"}/></button>
+        <button className={user?"accountBtn signed":"accountBtn"} aria-label={user?`Account (${user.name})`:"Log in"} title={user?user.name:"Log in"} onClick={()=>{setPendingCheckout(false);open("Account")}}><User/></button>
         <button aria-label="Bag" onClick={()=>open("Bag")}><ShoppingBag/><span key={count}>{count}</span></button>
       </div>
     </header>
-    {route.p?<ProductPage key={route.p.slug} {...{route,bag,open,view,saved,save,addItem,shop}}/>:<>
+    {route.checkout ? (
+      !user ? <section className="checkoutPage">
+        <div className="confirmBox">
+          <h1>Log in to checkout</h1>
+          <p className="confirmLead">Please sign in or create an account to continue checking out. Your bag is saved.</p>
+          <div className="confirmActions">
+            <button className="solid" onClick={()=>{setPendingCheckout(true);open("Account")}}>Log in / Create account <ArrowUpRight/></button>
+            <button className="outlineBtn" onClick={()=>navigate(location.pathname)}>Back to shop</button>
+          </div>
+        </div>
+      </section> : !bag.length && !justOrdered ? <section className="checkoutPage">
+        <div className="confirmBox">
+          <h1>Your bag is empty</h1>
+          <p className="confirmLead">Add an item to your bag before checking out.</p>
+          <div className="confirmActions">
+            <button className="solid" onClick={()=>shop()}>Shop collection <ArrowUpRight/></button>
+          </div>
+        </div>
+      </section> : <CheckoutPage
+        user={user}
+        setUser={setUser}
+        bag={bag}
+        onOrderPlaced={()=>{setJustOrdered(true);setBag([])}}
+        onBack={()=>navigate(location.pathname)}
+        openAccount={()=>{setPendingCheckout(false);open("Account")}}
+      />
+    ) : route.p?<ProductPage key={route.p.slug} {...{route,bag,open,view,saved,save,addItem,shop}}/>:<>
     <Hero open={open} shop={shop} />
     <div className="tape" aria-hidden="true">{[0,1].map(i=><div key={i}>{Array(3).fill(["Graphic Tees","Cebu, PH","Est. 2023"]).flat().map((s,j)=><span key={j}>{s} <b>✦</b></span>)}</div>)}</div>
     <section id="shop">
@@ -137,7 +206,9 @@ function App(){
     </footer>
     {added && !panel && <div className="toast" role="status" key={count}><Check/> {added} added
       <button onClick={()=>{notify(null);open("Bag")}}>View bag</button></div>}
-    {panel && <Panel key={panel.p?.name||panel} {...{panel,open,bag,setBag,saved,save,shop,view,addItem}}/>}
+    {panel==="Account"
+      ? <AuthPanel user={user} pendingCheckout={pendingCheckout} onAuthSuccess={handleAuthSuccess} onLogout={handleLogout} close={()=>{setPendingCheckout(false);open(null)}} shop={shop}/>
+      : panel && <Panel key={panel.p?.name||panel} {...{panel,open,bag,setBag,saved,save,shop,view,addItem,user}} onCheckout={startCheckout}/>}
   </main>
 }
 document.title="Graphic Tees — Cebu, PH"
