@@ -36,7 +36,7 @@ export function Grid({items=products,...props}){
   return <div className="grid">{items.map(p=><Card key={p.name} p={p} {...props}/>)}</div>
 }
 
-export function Panel({panel,open,bag,setBag,saved,save,shop,view,addItem}){
+export function Panel({panel,open,bag,setBag,saved,save,shop,view,addItem,user,onCheckout}){
   const dialog=useRef()
   const {p,anchor}=typeof panel==="object"?panel:{}
   const [color,choose]=useState(panel.color||0)
@@ -103,8 +103,14 @@ export function Panel({panel,open,bag,setBag,saved,save,shop,view,addItem}){
             <button aria-label="Decrease quantity" onClick={()=>change(i,-1)}><Minus size={16}/></button> {qty} <button disabled={!remaining(bag,p,color,size)} aria-label="Increase quantity" onClick={()=>change(i,1)}><Plus size={16}/></button>
           </div>
         </div>)}
-        {!!bag.length && <><h2>Subtotal {price(bag.reduce((sum,r)=>sum+r.qty*r.p.price,0))}</h2><p>Preview only. Checkout is unavailable.</p></>}
-        <button className="solid" onClick={browse}>Shop collection <ArrowUpRight/></button>
+        {!!bag.length && <>
+          <h2>Subtotal {price(bag.reduce((sum,r)=>sum+r.qty*r.p.price,0))}</h2>
+          <p className="bagHint">{user
+            ? "Shipping fee calculated at checkout (Lalamove, J&T, Flash, LBC, or free Cebu pickup)."
+            : "Log in at the next step to complete checkout — your bag stays saved."}</p>
+          <button className="solid" onClick={onCheckout}>Proceed to checkout <ArrowUpRight/></button>
+        </>}
+        {!bag.length && <button className="solid" onClick={browse}>Shop collection <ArrowUpRight/></button>}
       </> : <>
         {panel==="Search" && <input autoFocus type="search" placeholder="Search products" aria-label="Search products" value={query} onChange={e=>search(e.target.value)}/>}
         {matches.length?<Grid items={matches} {...{open,saved,save,view}}/>:panel==="Search"?<p>No matches. Try another name.</p>:<>
