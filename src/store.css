@@ -82,16 +82,13 @@ footer p{width:100%;padding-top:20px;border-top:1px solid #ffffff30;font-size:13
  @keyframes sheet{from{transform:translateY(32px);opacity:.4}}
 }
 @media(max-width:420px){
- .tools{gap:7px}
- .tools svg{width:17px}
- header .logo{width:78px}
- header.compact .logo{width:68px}
+ .tools{gap:12px}
+ .tools svg{width:19px}
+ header .logo{width:84px}
+ header.compact .logo{width:72px}
  .categories strong svg{display:none}
  .categories>div{gap:8px}
  article{padding:16px}
-}
-@media(max-width:355px){
- header>.mobile+a{left:40%}
 }
 @media(prefers-reduced-motion:reduce){*::before{animation:none!important}}
 
