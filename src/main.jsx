@@ -146,11 +146,21 @@ function App(){
         <button onClick={()=>shop()}>New arrivals</button>
         {categories.map(c=><button key={c} onClick={()=>shop(c)}>{c}</button>)}
         <a href="#stores" onClick={()=>toggle(false)}>Stores</a>
+        <div className="mobileNavExtras">
+          <button onClick={()=>{toggle(false);open("Wishlist")}}>
+            <Heart size={18} fill={saved.length?"currentColor":"none"}/>
+            Wishlist{saved.length?` (${saved.length})`:""}
+          </button>
+          <button className={user?"accountBtn signed":"accountBtn"} onClick={()=>{toggle(false);setPendingCheckout(false);open("Account")}}>
+            <User size={18}/>
+            {user?user.name:"Log in / Account"}
+          </button>
+        </div>
       </nav>
       <div className="tools" onClick={()=>toggle(false)}>
         <button aria-label="Search" onClick={()=>open("Search")}><Search/></button>
-        <button aria-label="Wishlist" onClick={()=>open("Wishlist")}><Heart fill={saved.length?"currentColor":"none"}/></button>
-        <button className={user?"accountBtn signed":"accountBtn"} aria-label={user?`Account (${user.name})`:"Log in"} title={user?user.name:"Log in"} onClick={()=>{setPendingCheckout(false);open("Account")}}><User/></button>
+        <button className="mobileHide" aria-label="Wishlist" onClick={()=>open("Wishlist")}><Heart fill={saved.length?"currentColor":"none"}/></button>
+        <button className={user?"accountBtn signed mobileHide":"accountBtn mobileHide"} aria-label={user?`Account (${user.name})`:"Log in"} title={user?user.name:"Log in"} onClick={()=>{setPendingCheckout(false);open("Account")}}><User/></button>
         <button aria-label="Bag" onClick={()=>open("Bag")}><ShoppingBag/><span key={count}>{count}</span></button>
       </div>
     </header>
